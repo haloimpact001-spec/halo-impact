@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Halo Impact — Learn. Monetize. Win.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --black:      #070710;
+  --deep-blue:  #0D1B3E;
+  --navy:       #111827;
+  --gold:       #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dim:   #8B6914;
+  --neon:       #00FF7F;
+  --neon-dim:   #00CC66;
+  --white:      #F5F5FA;
+  --muted:      #9CA3AF;
+  --card-bg:    rgba(255,255,255,0.04);
+  --border:     rgba(255,255,255,0.08);
+  --radius:     16px;
+  --radius-lg:  24px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--black); color: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+.tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--neon); background: rgba(0,255,127,0.08); border: 1px solid rgba(0,255,127,0.2); border-radius: 999px; padding: 5px 14px; margin-bottom: 18px; }
+.section-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.9rem, 5vw, 3rem); font-weight: 700; line-height: 1.15; margin-bottom: 14px; }
+.gold { color: var(--gold); }
+.neon { color: var(--neon); }
+.muted { color: var(--muted); }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 26px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; text-decoration: none; cursor: pointer; border: none; transition: all 0.25s ease; white-space: nowrap; }
+.btn-neon { background: var(--neon); color: #070710; box-shadow: 0 0 24px rgba(0,255,127,0.35); }
+.btn-neon:hover { background: var(--gold); box-shadow: 0 0 32px rgba(212,175,55,0.45); transform: translateY(-2px); }
+.btn-gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #070710; box-shadow: 0 0 20px rgba(212,175,55,0.3); }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 0 32px rgba(212,175,55,0.5); }
+.btn-outline { background: transparent; color: var(--white); border: 1.5px solid rgba(255,255,255,0.25); backdrop-filter: blur(6px); }
+.btn-outline:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* NAV */
+nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; background: rgba(7,7,16,0.75); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); transition: all 0.3s; }
+.nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.3rem; color: var(--white); text-decoration: none; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.88rem; font-weight: 500; transition: color 0.2s; }
+.nav-links a:hover { color: var(--white); }
+.nav-cta { display: flex; gap: 10px; }
+.hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; background: none; border: none; padding: 4px; }
+.hamburger span { display: block; width: 22px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+.mobile-menu { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(7,7,16,0.98); z-index: 99; flex-direction: column; align-items: center; justify-content: center; gap: 32px; }
+.mobile-menu a { color: var(--white); text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-size: 1.4rem; font-weight: 700; }
+.mobile-menu.open { display: flex; }
+@media(max-width:768px) { .nav-links, .nav-cta { display: none; } .hamburger { display: flex; } }
+
+/* HERO */
+#hero { min-height: 100svh; padding-top: 80px; position: relative; display: flex; align-items: center; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(13,27,62,0.9) 0%, transparent 70%), radial-gradient(ellipse 60% 50% at 80% 80%, rgba(0,255,127,0.06) 0%, transparent 60%), radial-gradient(ellipse 50% 40% at 10% 60%, rgba(212,175,55,0.07) 0%, transparent 60%), linear-gradient(180deg, #070710 0%, #0D1B3E 45%, #070710 100%); }
+.hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 80%); }
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none; animation: float 8s ease-in-out infinite; }
+.orb-1 { width: 500px; height: 500px; background: rgba(0,255,127,0.06); top: -100px; right: -100px; animation-delay: 0s; }
+.orb-2 { width: 400px; height: 400px; background: rgba(212,175,55,0.07); bottom: -50px; left: -80px; animation-delay: 4s; }
+@keyframes float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-30px) scale(1.05); } }
+.hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 60px 0 80px; width: 100%; }
+.hero-text .eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+.pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 0 0 rgba(0,255,127,0.4); animation: pulse 2s infinite; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(0,255,127,0.4); } 70% { box-shadow: 0 0 0 10px rgba(0,255,127,0); } 100% { box-shadow: 0 0 0 0 rgba(0,255,127,0); } }
+.hero-headline { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.1rem, 5.5vw, 3.8rem); font-weight: 700; line-height: 1.1; margin-bottom: 20px; background: linear-gradient(135deg, #FFFFFF 0%, var(--gold-light) 60%, var(--gold) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.hero-sub { font-size: 1.05rem; color: var(--muted); line-height: 1.7; margin-bottom: 36px; max-width: 500px; }
+.hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 44px; }
+.hero-contact { display: flex; flex-direction: column; gap: 10px; }
+.contact-row { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.85rem; }
+.contact-row a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+.contact-row a:hover { color: var(--gold); }
+.contact-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+.c-wa { background: rgba(37,211,102,0.15); color: #25D366; }
+.c-em { background: rgba(212,175,55,0.12); color: var(--gold); }
+.c-ig { background: rgba(225,48,108,0.12); color: #E1306C; }
+.hero-visual { position: relative; display: flex; align-items: center; justify-content: center; }
+.hero-card-stack { position: relative; width: 100%; max-width: 420px; margin: 0 auto; }
+.h-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); backdrop-filter: blur(16px); padding: 20px; }
+.h-card-main { padding: 28px; margin-bottom: 12px; border-color: rgba(212,175,55,0.2); background: linear-gradient(135deg, rgba(13,27,62,0.8), rgba(7,7,16,0.9)); }
+.h-card-main .label { font-size: 0.72rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.h-card-main .val { font-family: 'Space Grotesk', sans-serif; font-size: 2.4rem; font-weight: 700; color: var(--neon); }
+.h-card-main .val span { font-size: 1rem; color: var(--muted); }
+.h-card-main .subval { font-size: 0.82rem; color: #4ADE80; }
+.card-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.h-card-sm { padding: 16px; text-align: center; }
+.h-card-sm .icon { font-size: 1.6rem; margin-bottom: 6px; }
+.h-card-sm .sm-val { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.15rem; color: var(--white); }
+.h-card-sm .sm-label { font-size: 0.7rem; color: var(--muted); }
+.h-card-sm:nth-child(1) { border-color: rgba(0,255,127,0.15); }
+.h-card-sm:nth-child(2) { border-color: rgba(212,175,55,0.15); }
+.floating-badge { position: absolute; background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: #070710; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 0.75rem; padding: 8px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 8px 24px rgba(212,175,55,0.3); animation: float 5s ease-in-out infinite; }
+.badge-1 { top: -14px; right: 20px; animation-delay: 0s; }
+.badge-2 { bottom: 30px; left: -16px; animation-delay: 2.5s; }
+@media(max-width:768px) { .hero-inner { grid-template-columns: 1fr; gap: 40px; padding: 40px 0 60px; } .hero-visual { order: -1; } .hero-headline { font-size: 2rem; } .hero-sub { font-size: 0.95rem; } }
+
+/* STATS */
+.stats-bar { background: var(--deep-blue); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 28px 0; }
+.stats-inner { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; text-align: center; }
+.stat-item { padding: 10px 20px; position: relative; }
+.stat-item:not(:last-child)::after { content: ''; position: absolute; right: 0; top: 20%; bottom: 20%; width: 1px; background: var(--border); }
+.stat-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.2rem); color: var(--gold); display: block; margin-bottom: 4px; }
+.stat-label { font-size: 0.78rem; color: var(--muted); }
+@media(max-width:500px) { .stats-inner { grid-template-columns: repeat(2,1fr); } .stat-item:nth-child(2)::after { display: none; } }
+
+/* SECTIONS */
+.section { padding: 96px 0; }
+.section-alt { background: rgba(13,27,62,0.35); }
+.section-header { margin-bottom: 60px; text-align: center; }
+.section-header p { color: var(--muted); max-width: 560px; margin: 0 auto; line-height: 1.7; }
+
+/* SKILLS */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+.skill-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px 24px; cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden; }
+.skill-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent, rgba(212,175,55,0.04)); opacity: 0; transition: opacity 0.3s; }
+.skill-card:hover { border-color: var(--gold); transform: translateY(-6px); box-shadow: 0 20px 50px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,175,55,0.15); }
+.skill-card:hover::before { opacity: 1; }
+.skill-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin-bottom: 18px; background: linear-gradient(135deg, rgba(212,175,55,0.12), rgba(0,255,127,0.06)); border: 1px solid rgba(212,175,55,0.15); transition: all 0.3s; }
+.skill-card:hover .skill-icon { background: linear-gradient(135deg, rgba(212,175,55,0.2), rgba(0,255,127,0.1)); box-shadow: 0 0 20px rgba(212,175,55,0.2); }
+.skill-card h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; margin-bottom: 8px; color: var(--white); }
+.skill-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.6; }
+.skill-badge { position: absolute; top: 16px; right: 16px; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.1em; padding: 4px 10px; border-radius: 999px; background: rgba(0,255,127,0.08); color: var(--neon); border: 1px solid rgba(0,255,127,0.15); }
+
+/* MONETIZE */
+.mono-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+.mono-card { background: linear-gradient(135deg, rgba(13,27,62,0.6), rgba(7,7,16,0.8)); border: 1px solid rgba(212,175,55,0.12); border-radius: var(--radius-lg); padding: 32px 24px; text-align: center; transition: all 0.3s ease; cursor: pointer; }
+.mono-card:hover { border-color: var(--gold); transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 30px rgba(212,175,55,0.1); }
+.mono-num { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--neon); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; }
+.mono-icon { font-size: 2.4rem; margin-bottom: 14px; display: block; }
+.mono-card h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.05rem; color: var(--white); margin-bottom: 10px; }
+.mono-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.earn-banner { margin-top: 56px; background: linear-gradient(135deg, rgba(13,27,62,0.8), rgba(0,255,127,0.05)); border: 1px solid rgba(0,255,127,0.15); border-radius: var(--radius-lg); padding: 40px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; }
+.earn-banner h3 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.5rem; margin-bottom: 8px; }
+.earn-banner p { color: var(--muted); font-size: 0.9rem; }
+@media(max-width:600px) { .earn-banner { grid-template-columns: 1fr; } }
+
+/* TESTIMONIALS */
+.testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+.testi-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; transition: all 0.3s; }
+.testi-card:hover { border-color: rgba(212,175,55,0.3); transform: translateY(-4px); }
+.stars { color: var(--gold); font-size: 0.9rem; letter-spacing: 2px; margin-bottom: 14px; }
+.testi-text { font-size: 0.9rem; color: #CBD5E1; line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1rem; flex-shrink: 0; }
+.av1 { background: linear-gradient(135deg,#10B981,#059669); }
+.av2 { background: linear-gradient(135deg,#6366F1,#4F46E5); }
+.av3 { background: linear-gradient(135deg,#F59E0B,#D97706); }
+.av4 { background: linear-gradient(135deg,#EC4899,#DB2777); }
+.av5 { background: linear-gradient(135deg,#3B82F6,#2563EB); }
+.av6 { background: linear-gradient(135deg,#14B8A6,#0D9488); }
+.author-name { font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.92rem; }
+.author-role { font-size: 0.75rem; color: var(--neon); }
+
+/* ABOUT */
+.about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.about-img-box { background: linear-gradient(135deg, rgba(13,27,62,0.9), rgba(7,7,16,0.9)); border: 1px solid rgba(212,175,55,0.2); border-radius: var(--radius-lg); padding: 40px; text-align: center; position: relative; overflow: hidden; }
+.about-img-box::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(0,255,127,0.05), transparent 60%); animation: rotateBg 12s linear infinite; }
+@keyframes rotateBg { to { transform: rotate(360deg); } }
+.about-emoji { font-size: 5rem; margin-bottom: 16px; display: block; position: relative; z-index: 1; }
+.about-img-box h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.4rem; position: relative; z-index: 1; margin-bottom: 6px; }
+.about-img-box p { color: var(--muted); font-size: 0.85rem; position: relative; z-index: 1; }
+.about-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 16px; }
+.about-metric { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
+.about-metric .num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--gold); font-size: 1.3rem; }
+.about-metric .lbl { font-size: 0.7rem; color: var(--muted); }
+.about-text .section-title { text-align: left; }
+.about-text > p { color: var(--muted); line-height: 1.8; margin-bottom: 20px; font-size: 0.95rem; }
+.about-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px; }
+.about-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 0.9rem; color: #CBD5E1; }
+.about-list li::before { content: '✦'; color: var(--neon); font-size: 0.7rem; margin-top: 4px; flex-shrink: 0; }
+@media(max-width:768px) { .about-inner { grid-template-columns: 1fr; gap: 40px; } .about-text .section-title { text-align: center; } .about-text { text-align: center; } .about-list li { text-align: left; } }
+
+/* FAQ */
+.faq-list { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.faq-item { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: border-color 0.3s; }
+.faq-item.open { border-color: rgba(212,175,55,0.3); }
+.faq-q { display: flex; align-items: center; justify-content: space-between; padding: 20px 24px; cursor: pointer; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.95rem; user-select: none; gap: 16px; }
+.faq-icon { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 1rem; transition: all 0.3s; flex-shrink: 0; color: var(--gold); }
+.faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(212,175,55,0.1); border-color: var(--gold); }
+.faq-a { display: none; padding: 0 24px 20px; font-size: 0.88rem; color: var(--muted); line-height: 1.7; }
+.faq-item.open .faq-a { display: block; }
+
+/* FINAL CTA */
+#cta { padding: 100px 0; position: relative; overflow: hidden; text-align: center; }
+.cta-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 50% 100%, rgba(0,255,127,0.08), transparent), radial-gradient(ellipse 60% 50% at 50% 0%, rgba(212,175,55,0.08), transparent), linear-gradient(180deg, rgba(13,27,62,0.5), rgba(7,7,16,0.8)); }
+.cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+.cta-headline { font-family: 'Space Grotesk', sans-serif; font-size: clamp(2rem, 6vw, 3.5rem); font-weight: 700; line-height: 1.12; margin-bottom: 20px; }
+.cta-sub { color: var(--muted); font-size: 1rem; line-height: 1.7; margin-bottom: 40px; }
+.cta-buttons { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-bottom: 36px; }
+.cta-note { font-size: 0.78rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+.cta-note span { color: var(--neon); }
+
+/* FOOTER */
+footer { background: rgba(13,27,62,0.4); border-top: 1px solid var(--border); padding: 40px 0 28px; }
+.footer-inner { display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center; }
+.footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.2rem; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+.footer-links a { color: var(--muted); text-decoration: none; font-size: 0.83rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--gold); }
+.footer-copy { color: var(--muted); font-size: 0.75rem; }
+
+/* STICKY WA */
+.wa-sticky { position: fixed; bottom: 24px; right: 20px; z-index: 200; display: flex; align-items: center; gap: 10px; background: #25D366; color: #fff; text-decoration: none; padding: 12px 20px; border-radius: 999px; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 0.88rem; box-shadow: 0 8px 30px rgba(37,211,102,0.4); animation: waPulse 3s ease-in-out infinite; transition: all 0.2s; }
+@keyframes waPulse { 0%,100% { box-shadow: 0 8px 30px rgba(37,211,102,0.4); } 50% { box-shadow: 0 8px 45px rgba(37,211,102,0.65); } }
+.wa-sticky:hover { background: #1ebe5a; transform: scale(1.04); }
+@media(max-width:480px) { .wa-text { display: none; } .wa-sticky { padding: 14px 16px; } }
+
+/* ANIMATIONS */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-left.visible { opacity: 1; transform: translateX(0); }
+.reveal-right { opacity: 0; transform: translateX(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal-right.visible { opacity: 1; transform: translateX(0); }
+.stagger > * { opacity: 0; transform: translateY(24px); transition: opacity 0.5s ease, transform 0.5s ease; }
+.stagger.visible > *:nth-child(1) { opacity:1; transform:none; transition-delay:0s; }
+.stagger.visible > *:nth-child(2) { opacity:1; transform:none; transition-delay:0.08s; }
+.stagger.visible > *:nth-child(3) { opacity:1; transform:none; transition-delay:0.16s; }
+.stagger.visible > *:nth-child(4) { opacity:1; transform:none; transition-delay:0.24s; }
+.stagger.visible > *:nth-child(5) { opacity:1; transform:none; transition-delay:0.32s; }
+.stagger.visible > *:nth-child(6) { opacity:1; transform:none; transition-delay:0.4s; }
+.stagger.visible > *:nth-child(7) { opacity:1; transform:none; transition-delay:0.48s; }
+.stagger.visible > *:nth-child(8) { opacity:1; transform:none; transition-delay:0.56s; }
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+  <a href="#" class="nav-logo">Halo <span>Impact</span></a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#monetize">Monetize</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="https://wa.me/2349075736363" target="_blank" class="btn btn-neon" style="padding:10px 20px;font-size:0.82rem;">💬 WhatsApp</a>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#monetize" onclick="closeMobile()">Monetize</a>
+  <a href="#testimonials" onclick="closeMobile()">Reviews</a>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#faq" onclick="closeMobile()">FAQ</a>
+  <a href="https://wa.me/2349075736363" target="_blank" class="btn btn-neon">💬 Chat on WhatsApp</a>
+  <a href="tel:+2349075736363" class="btn btn-outline">📞 Book a Free Call</a>
+</div>
+
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-orb orb-1"></div>
+  <div class="hero-orb orb-2"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="eyebrow">
+          <span class="pulse-dot"></span>
+          <span class="tag">🇳🇬 Built for Nigerian Youth</span>
+        </div>
+        <h1 class="hero-headline">Learn High-Income Digital Skills &amp; Start Making Money Online</h1>
+        <p class="hero-sub">Helping Nigerians learn profitable digital skills they can monetize from anywhere — whether you're a student, NYSC member, graduate, or complete beginner.</p>
+        <div class="hero-buttons">
+          <a href="https://wa.me/2349075736363" target="_blank" class="btn btn-neon"><span>💬</span> Chat on WhatsApp</a>
+          <a href="tel:+2349075736363" class="btn btn-gold"><span>📞</span> Book a Free Call</a>
+          <a href="https://instagram.com/habeeb_ekong" target="_blank" class="btn btn-outline"><span>📸</span> @habeeb_ekong</a>
+        </div>
+        <div class="hero-contact">
+          <div class="contact-row"><div class="contact-icon c-wa">💬</div><a href="https://wa.me/2349075736363" target="_blank">+234 9075 73 6363</a></div>
+          <div class="contact-row"><div class="contact-icon c-em">✉️</div><a href="mailto:haloimpact001@gmail.com">haloimpact001@gmail.com</a></div>
+          <div class="contact-row"><div class="contact-icon c-ig">📸</div><a href="https://instagram.com/habeeb_ekong" target="_blank">@habeeb_ekong</a></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="floating-badge badge-1">🔥 500+ Students Enrolled</div>
+          <div class="h-card h-card-main">
+            <div class="label">Avg. monthly earnings</div>
+            <div class="val">₦450k <span>/ mo</span></div>
+            <div class="subval">↑ 320% growth after training</div>
+          </div>
+          <div class="card-row">
+            <div class="h-card h-card-sm"><div class="icon">🌍</div><div class="sm-val">12+</div><div class="sm-label">Skills Offered</div></div>
+            <div class="h-card h-card-sm"><div class="icon">⭐</div><div class="sm-val">4.9/5</div><div class="sm-label">Student Rating</div></div>
+          </div>
+          <div class="floating-badge badge-2">✅ Live 1-on-1 Mentorship</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="container">
+    <div class="stats-inner">
+      <div class="stat-item"><span class="stat-num">500+</span><span class="stat-label">Students Trained</span></div>
+      <div class="stat-item"><span class="stat-num">₦450k</span><span class="stat-label">Avg. Monthly Earnings</span></div>
+      <div class="stat-item"><span class="stat-num">8+</span><span class="stat-label">Digital Skills</span></div>
+      <div class="stat-item"><span class="stat-num">100%</span><span class="stat-label">Practical Training</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="section" id="skills">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">💡 What You'll Learn</div>
+      <h2 class="section-title">In-Demand <span class="gold">Digital Skills</span> That Pay</h2>
+      <p>We teach only high-income, globally relevant skills that Nigerian youth can monetize immediately — online and locally.</p>
+    </div>
+    <div class="skills-grid stagger">
+      <div class="skill-card"><div class="skill-badge">HOT</div><div class="skill-icon">🌐</div><h3>Website Design</h3><p>Build stunning websites using modern tools. Land clients locally and internationally earning ₦100k–₦500k per project.</p></div>
+      <div class="skill-card"><div class="skill-badge">TRENDING</div><div class="skill-icon">🎨</div><h3>Graphic Design</h3><p>Create logos, brand identities, social media graphics, and digital assets for businesses across Africa and beyond.</p></div>
+      <div class="skill-card"><div class="skill-badge">CREATIVE</div><div class="skill-icon">🎬</div><h3>Animation</h3><p>Motion graphics and 2D/3D animation for ads, explainer videos, and social media — one of the highest-paying skills online.</p></div>
+      <div class="skill-card"><div class="skill-badge">AI-POWERED</div><div class="skill-icon">🤖</div><h3>AI Video Editing</h3><p>Use AI tools to create and edit professional videos in minutes. Perfect for content creators, brands, and agencies.</p></div>
+      <div class="skill-card"><div class="skill-badge">HIGH INCOME</div><div class="skill-icon">📧</div><h3>Email Marketing</h3><p>Build and manage email campaigns that convert. Email marketers earn ₦200k–₦1M+ monthly managing brand campaigns.</p></div>
+      <div class="skill-card"><div class="skill-badge">TECH</div><div class="skill-icon">🎮</div><h3>Game Development</h3><p>Design and develop mobile and browser games. Nigeria's gaming industry is exploding — be ahead of the curve.</p></div>
+      <div class="skill-card"><div class="skill-badge">ESSENTIAL</div><div class="skill-icon">📱</div><h3>Social Media Management</h3><p>Grow brands on Instagram, TikTok, and X. Manage multiple accounts and earn recurring monthly retainers from clients.</p></div>
+      <div class="skill-card"><div class="skill-badge">FUTURE</div><div class="skill-icon">⚡</div><h3>AI Automation</h3><p>Automate business workflows using AI tools. This is the #1 most requested skill by global businesses right now.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="monetize">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">💰 Money-Making Paths</div>
+      <h2 class="section-title">5 Ways to <span class="neon">Monetize</span> Your Skills</h2>
+      <p>Skills without income are just hobbies. We show you exactly how to turn your digital skills into real money — fast.</p>
+    </div>
+    <div class="mono-grid stagger">
+      <div class="mono-card"><div class="mono-num">Path 01</div><span class="mono-icon">💻</span><h3>Freelancing</h3><p>Offer services on Fiverr, Upwork, and Toptal. Earn in dollars from the comfort of your room anywhere in Nigeria.</p></div>
+      <div class="mono-card"><div class="mono-num">Path 02</div><span class="mono-icon">🌍</span><h3>Remote Jobs</h3><p>Get hired by international companies paying in USD, GBP, or EUR. Work remotely and earn a global salary.</p></div>
+      <div class="mono-card"><div class="mono-num">Path 03</div><span class="mono-icon">🛒</span><h3>Selling Services</h3><p>Package your skills into clear offerings. Serve Nigerian businesses needing websites, graphics, and social media.</p></div>
+      <div class="mono-card"><div class="mono-num">Path 04</div><span class="mono-icon">📲</span><h3>Content Creation</h3><p>Turn your knowledge into content on YouTube, TikTok, or Instagram. Build an audience and earn from brand deals.</p></div>
+      <div class="mono-card"><div class="mono-num">Path 05</div><span class="mono-icon">🏢</span><h3>Building Agencies</h3><p>Scale from solo freelancer to agency owner. Hire trained talents and land multiple high-value clients monthly.</p></div>
+    </div>
+    <div class="earn-banner reveal">
+      <div>
+        <h3>Ready to <span class="gold">Earn Your First ₦100,000</span> Online?</h3>
+        <p>Join hundreds of Nigerians already making money with skills from Halo Impact.</p>
+      </div>
+      <a href="https://wa.me/2349075736363" target="_blank" class="btn btn-neon">💬 Start for Free</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="testimonials">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">🌟 Success Stories</div>
+      <h2 class="section-title">Real Results from <span class="gold">Real Nigerians</span></h2>
+      <p>Don't take our word for it — hear from students who transformed their lives with Halo Impact.</p>
+    </div>
+    <div class="testi-grid stagger">
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"Before Halo Impact I was struggling after NYSC with no income. Within 3 months of learning graphic design I'm now making ₦280,000 monthly serving brands on Fiverr. This changed my life completely!"</p><div class="testi-author"><div class="avatar av1">AO</div><div><div class="author-name">Aminat Oduola</div><div class="author-role">Graphic Designer • Lagos</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"I was a 200-level student with zero tech experience. Halo Impact taught me web design step by step. I got my first ₦150k project while still in school. My classmates can't believe it!"</p><div class="testi-author"><div class="avatar av2">IB</div><div><div class="author-name">Ibrahim Bello</div><div class="author-role">Student & Freelancer • Abuja</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"As a graduate who couldn't find a job, I almost lost hope. The AI Video Editing course at Halo Impact opened doors I didn't know existed. I now manage content for 4 brands earning $800/month."</p><div class="testi-author"><div class="avatar av3">CF</div><div><div class="author-name">Chisom Fulani</div><div class="author-role">Content Creator • Enugu</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"I had the skills but didn't know how to monetize them. Habeeb personally showed me how to package my social media skills. Within 6 weeks I signed 3 retainer clients — earning ₦420k monthly now!"</p><div class="testi-author"><div class="avatar av4">TK</div><div><div class="author-name">Temi Kadiri</div><div class="author-role">Social Media Manager • Ibadan</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"NYSC was the best time to learn and Halo Impact made it happen. I learned email marketing during service year and landed a remote job paying ₦600k/month immediately after passing out. 10/10!"</p><div class="testi-author"><div class="avatar av5">DO</div><div><div class="author-name">David Onwuchekwa</div><div class="author-role">Email Marketer • Port Harcourt</div></div></div></div>
+      <div class="testi-card"><div class="stars">★★★★★</div><p class="testi-text">"I was already a freelancer but plateaued at ₦80k/month. Halo Impact's agency-building masterclass helped me build a team and scale to ₦1.2M monthly. Best investment I've ever made!"</p><div class="testi-author"><div class="avatar av6">NK</div><div><div class="author-name">Nkechi Adeyemi</div><div class="author-role">Agency Owner • Kano</div></div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual reveal-left">
+        <div class="about-img-box">
+          <span class="about-emoji">🚀</span>
+          <h4>Halo Impact</h4>
+          <p>Nigeria's Premier Digital Skills Academy</p>
+          <div class="about-metrics">
+            <div class="about-metric"><div class="num">500+</div><div class="lbl">Students</div></div>
+            <div class="about-metric"><div class="num">3yrs</div><div class="lbl">Experience</div></div>
+            <div class="about-metric"><div class="num">8+</div><div class="lbl">Courses</div></div>
+            <div class="about-metric"><div class="num">₦1M+</div><div class="lbl">Top Earner</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal-right">
+        <div class="tag">👋 Our Story</div>
+        <h2 class="section-title">On a Mission to Make <span class="gold">Every Nigerian Youth</span> Financially Free</h2>
+        <p>Halo Impact was founded with one clear goal: to bridge the gap between Nigerian youth and the global digital economy. With millions of young Nigerians jobless or underemployed, we believe digital skills are the most direct path to financial freedom.</p>
+        <p>Led by <strong style="color:var(--gold)">Habeeb Ekong</strong> — a digital entrepreneur with years of hands-on experience in freelancing, remote work, and building digital agencies — Halo Impact is more than a school. It's a movement.</p>
+        <ul class="about-list">
+          <li>Live 1-on-1 mentorship with real practitioners</li>
+          <li>Practical, project-based learning from Day 1</li>
+          <li>Community of 500+ motivated Nigerian learners</li>
+          <li>Monetization strategies tailored to the Nigerian market</li>
+          <li>Support from beginner to first income and beyond</li>
+          <li>Ongoing coaching until you start earning — no abandonment</li>
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <a href="https://wa.me/2349075736363" target="_blank" class="btn btn-gold">Join Halo Impact</a>
+          <a href="https://instagram.com/habeeb_ekong" target="_blank" class="btn btn-outline">Follow Our Journey</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="tag">❓ Common Questions</div>
+      <h2 class="section-title">Got <span class="gold">Questions?</span> We've Got Answers</h2>
+      <p>Everything you need to know before starting your journey with Halo Impact.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item"><div class="faq-q">Do I need any tech experience to start?<div class="faq-icon">+</div></div><div class="faq-a">Absolutely not! Halo Impact is designed for complete beginners. We start from the very basics and guide you step by step until you're confident and earning. All you need is a smartphone or laptop and the willingness to learn.</div></div>
+      <div class="faq-item"><div class="faq-q">How long before I can start making money?<div class="faq-icon">+</div></div><div class="faq-a">Most of our students land their first client or income within 4–12 weeks of starting, depending on the skill and how consistently they practice. Some dedicated students earn within their first month!</div></div>
+      <div class="faq-item"><div class="faq-q">Can I learn while in school or serving NYSC?<div class="faq-icon">+</div></div><div class="faq-a">Yes! Our training is completely flexible. You can learn at your own pace — morning, afternoon, or night. Many of our top earners started learning while in university or during NYSC service year.</div></div>
+      <div class="faq-item"><div class="faq-q">What devices do I need to get started?<div class="faq-icon">+</div></div><div class="faq-a">A smartphone with internet is enough to get started for most courses. A laptop is recommended for web design and animation, but we'll guide you on affordable options if you need one.</div></div>
+      <div class="faq-item"><div class="faq-q">How does the mentorship work?<div class="faq-icon">+</div></div><div class="faq-a">You get direct access to Habeeb and our coaches via WhatsApp, video calls, and our private community. We answer questions, review your work, and give feedback until you're confident and earning.</div></div>
+      <div class="faq-item"><div class="faq-q">Can I really earn in dollars from Nigeria?<div class="faq-icon">+</div></div><div class="faq-a">100% yes! Many of our students earn in USD, GBP, and EUR serving international clients on Fiverr, Upwork, and through direct outreach. We teach you exactly how to receive foreign payments safely in Nigeria.</div></div>
+      <div class="faq-item"><div class="faq-q">What if I already have a skill but can't monetize it?<div class="faq-icon">+</div></div><div class="faq-a">This is exactly who we help most! We have a dedicated monetization coaching program that shows you how to package, price, and sell your existing skills to clients locally and internationally.</div></div>
+      <div class="faq-item"><div class="faq-q">How do I get started with Halo Impact?<div class="faq-icon">+</div></div><div class="faq-a">Just tap the WhatsApp button below and send us a message. We'll have a free 15-minute consultation to understand your goals and recommend the best skill path for you — completely no pressure!</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="cta">
+  <div class="cta-bg"></div>
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="tag">🚀 Start Today</div>
+      <h2 class="cta-headline">Your <span class="gold">Financial Freedom</span> Starts With One Decision</h2>
+      <p class="cta-sub">Stop waiting for a job. Stop depending on people. Join 500+ Nigerians who chose to build their own income with digital skills. The best time to start was yesterday — the second best time is RIGHT NOW.</p>
+      <div class="cta-buttons">
+        <a href="https://wa.me/2349075736363" target="_blank" class="btn btn-neon" style="font-size:1rem;padding:16px 32px;">💬 Chat on WhatsApp Now</a>
+        <a href="tel:+2349075736363" class="btn btn-gold" style="font-size:1rem;padding:16px 32px;">📞 Book a Free Call</a>
+      </div>
+      <p class="cta-note">✦ Free consultation &nbsp;·&nbsp; <span>No hidden fees</span> &nbsp;·&nbsp; Real results guaranteed</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-logo">Halo <span style="color:var(--gold)">Impact</span></div>
+      <div class="footer-links">
+        <a href="#skills">Skills</a>
+        <a href="#monetize">Monetize</a>
+        <a href="#testimonials">Reviews</a>
+        <a href="#about">About</a>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:haloimpact001@gmail.com">Email Us</a>
+        <a href="https://instagram.com/habeeb_ekong" target="_blank">Instagram</a>
+      </div>
+      <p class="footer-copy">© 2025 Halo Impact. Built to empower Nigerian youth. 🇳🇬<br>WhatsApp: +234 9075 73 6363 &nbsp;·&nbsp; haloimpact001@gmail.com</p>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/2349075736363" target="_blank" class="wa-sticky" aria-label="Chat on WhatsApp">
+  <span class="wa-icon">💬</span>
+  <span class="wa-text">Chat on WhatsApp</span>
+</a>
+
+<script>
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobileMenu');
+hamburger.addEventListener('click', () => { mobileMenu.classList.toggle('open'); });
+function closeMobile() { mobileMenu.classList.remove('open'); }
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right, .stagger').forEach(el => observer.observe(el));
+
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').style.background =
+    window.scrollY > 40 ? 'rgba(7,7,16,0.95)' : 'rgba(7,7,16,0.75)';
+});
+
+const words = ['Freelancers', 'Students', 'Graduates', 'NYSC Members', 'Beginners'];
+let wi = 0, ci = 0, del = false;
+const typed = document.createElement('span');
+typed.style.cssText = 'color:var(--neon);';
+const heroSub = document.querySelector('.hero-sub');
+if (heroSub) {
+  const row = document.createElement('div');
+  row.style.cssText = 'font-size:0.88rem;color:var(--muted);margin-top:-24px;margin-bottom:24px;font-family:"JetBrains Mono",monospace;';
+  row.innerHTML = 'Perfect for: ';
+  row.appendChild(typed);
+  const cursor = document.createElement('span');
+  cursor.textContent = '|';
+  cursor.style.cssText = 'color:var(--neon);';
+  row.appendChild(cursor);
+  heroSub.after(row);
+  (function type() {
+    const w = words[wi];
+    typed.textContent = del ? w.slice(0, ci--) : w.slice(0, ci++);
+    if (!del && ci > w.length) { del = true; setTimeout(type, 1400); return; }
+    if (del && ci < 0) { del = false; wi = (wi+1) % words.length; ci = 0; }
+    setTimeout(type, del ? 50 : 100);
+  })();
+}
+</script>
+</body>
+</html>
